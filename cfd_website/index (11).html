@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorials — Torvex Lab</title>
+<meta name="description" content="Step-by-step tutorials for Torvex Lab, each checked against an exact solution or a published benchmark.">
+<meta name="theme-color" content="#0a1219">
+<meta property="og:title" content="Tutorials — Torvex Lab">
+<meta property="og:description" content="Step-by-step tutorials for Torvex Lab, each checked against an exact solution or a published benchmark.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=135b">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="30" height="30"><b>Torvex Lab</b><small>build 135</small></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="../index.html">Overview</a><a href="../features.html">Features</a><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../docs.html">Documentation</a><a href="../about.html">About</a><a class="btn btn-primary" href="../tutorials/channel-flow.html">Start learning</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page-head"><div class="wrap">
+  <span class="eyebrow">Tutorials</span>
+  <h1>Learn Torvex Lab on problems with known answers.</h1>
+  <p class="lead">Each tutorial takes one problem through the six steps — every value you need to type, what you should see, and a final check
+    of your result against an exact solution, a published benchmark or engineering theory. Start with the first and work down.</p>
+</div></div>
+<section style="padding-top:clamp(36px,5vw,64px)"><div class="wrap">
+  <ul class="tuts"><li data-reveal style="--d:0.0s"><a class="tut" href="channel-flow.html"><div class="pic"><img src="../assets/cases/channel-flow/thumb.jpg" alt="" loading="lazy"></div><div class="body"><div class="meta"><span class="chip">01</span><span class="chip lv1">Beginner</span><span class="chip">2-D</span><span class="chip">≈ 15 min</span></div><h3>Laminar channel flow</h3><p>Your first simulation: a velocity profile and a pressure drop with an exact answer.</p><div class="learn">Set up a steady 2-D case · Draw and dimension a rectangle · Build an all-quadrilateral mesh</div></div></a></li><li data-reveal style="--d:0.06s"><a class="tut" href="lid-driven-cavity.html"><div class="pic"><img src="../assets/cases/lid-driven-cavity/thumb.jpg" alt="" loading="lazy"></div><div class="body"><div class="meta"><span class="chip">02</span><span class="chip lv1">Beginner</span><span class="chip">2-D</span><span class="chip">≈ 20 min</span></div><h3>Lid-driven cavity</h3><p>Moving walls, closed domains and reading profiles along a line.</p><div class="learn">Use a moving wall · Solve a closed domain (no outlet) · Run the same case at two Reynolds numbers</div></div></a></li><li data-reveal style="--d:0.12s"><a class="tut" href="flow-over-cylinder.html"><div class="pic"><img src="../assets/cases/flow-over-cylinder/thumb.jpg" alt="" loading="lazy"></div><div class="body"><div class="meta"><span class="chip">03</span><span class="chip lv2">Intermediate</span><span class="chip">2-D</span><span class="chip">≈ 30 min</span></div><h3>Flow over a cylinder</h3><p>Local refinement, inflation layers and drag from a global variable.</p><div class="learn">Cut a hole in a surface · Refine the mesh around a curve · Grow prism layers on a wall</div></div></a></li><li data-reveal style="--d:0.0s"><a class="tut" href="heat-exchanger.html"><div class="pic"><svg viewBox="0 20 600 260" role="img" aria-label="Counter-flow heat exchanger: hot channel on top, cold channel below, separated by a conducting solid wall" xmlns="http://www.w3.org/2000/svg"><defs>
+<pattern id="chea-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0d1821" stroke-width="1.4"/></pattern>
+<pattern id="chea-solid" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#efede6"/><line x1="0" y1="0" x2="0" y2="6" stroke="#a3a9ad" stroke-width="1"/></pattern>
+<marker id="chea-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#087a9e"/></marker>
+<marker id="chea-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9480f"/></marker>
+<marker id="chea-ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6a76"/></marker>
+</defs><rect x="80" y="60" width="360" height="60" fill="#fff" stroke="#0d1821" stroke-width="2"/>
+<rect x="80" y="120" width="360" height="16" fill="url(#chea-solid)" stroke="#0d1821" stroke-width="1"/>
+<rect x="80" y="136" width="360" height="60" fill="#fff" stroke="#0d1821" stroke-width="2"/>
+<rect x="80" y="52" width="360" height="8" fill="url(#chea-hatch)"/><rect x="80" y="196" width="360" height="8" fill="url(#chea-hatch)"/>
+<line x1="44" y1="72" x2="76" y2="72" stroke="#d9480f" stroke-width="2" marker-end="url(#chea-ah)"/><line x1="44" y1="90" x2="76" y2="90" stroke="#d9480f" stroke-width="2" marker-end="url(#chea-ah)"/><line x1="44" y1="108" x2="76" y2="108" stroke="#d9480f" stroke-width="2" marker-end="url(#chea-ah)"/><line x1="476" y1="148" x2="444" y2="148" stroke="#087a9e" stroke-width="2" marker-end="url(#chea-ab)"/><line x1="476" y1="166" x2="444" y2="166" stroke="#087a9e" stroke-width="2" marker-end="url(#chea-ab)"/><line x1="476" y1="184" x2="444" y2="184" stroke="#087a9e" stroke-width="2" marker-end="url(#chea-ab)"/>
+<line x1="120" y1="90" x2="400" y2="90" stroke="#d9480f" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#chea-ah)"/>
+<line x1="400" y1="166" x2="120" y2="166" stroke="#087a9e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#chea-ab)"/>
+<g class="lbl">
+<text x="40" y="44" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#0d1821">Hot stream in: T_h,in, U_h</text>
+<text x="480" y="226" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#0d1821">Cold stream in: T_c,in, U_c</text>
+<text x="452" y="132" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#5b6a76">Solid wall (conduction)</text>
+<text x="260" y="226" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#5b6a76">Outer walls adiabatic</text>
+<text x="450" y="92" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#5b6a76">Outlet p = 0</text><text x="12" y="170" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#5b6a76">Outlet p = 0</text>
+<line x1="80" y1="246" x2="440" y2="246" stroke="#5b6a76" marker-start="url(#chea-ak)" marker-end="url(#chea-ak)"/><text x="260" y="264" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#5b6a76">L</text>
+<line x1="66" y1="136" x2="66" y2="196" stroke="#5b6a76" marker-start="url(#chea-ak)" marker-end="url(#chea-ak)"/><text x="54" y="170" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#5b6a76"></text></g></svg></div><div class="body"><div class="meta"><span class="chip">04</span><span class="chip lv2">Intermediate</span><span class="chip">2-D</span><span class="chip">≈ 40 min</span></div><h3>Counter-flow heat exchanger</h3><p>Conjugate heat transfer: two streams exchanging heat through a solid plate.</p><div class="learn">Switch on the energy equation · Mesh fluid and solid regions conformally · Assign a conducting solid</div></div></a></li><li data-reveal style="--d:0.06s"><a class="tut" href="duct-3d.html"><div class="pic"><img src="../assets/cases/../img/screen-3d-results.jpg" alt="" loading="lazy"></div><div class="body"><div class="meta"><span class="chip">05</span><span class="chip lv2">Intermediate</span><span class="chip">3-D</span><span class="chip">≈ 30 min</span></div><h3>Your first 3-D case: flow in a duct</h3><p>The 3-D workspace end to end: sketch, extrude, prism layers, cut planes and reports.</p><div class="learn">Switch to the 3-D workspace · Sketch on a plane and extrude · Name surfaces for boundary conditions</div></div></a></li></ul>
+  <div class="callout" style="margin-top:48px"><p><strong>Before you start.</strong> Install the application (<a href="../docs.html#install">instructions</a>) and keep the
+  <a href="../docs.html">reference manual</a> at hand. Every tutorial runs in minutes on a laptop.</p></div>
+</div></section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="30" height="30"><b>Torvex Lab</b><small>build 135</small></a>
+        <p>Flow and heat-transfer simulation for engineering design. 2-D, axisymmetric and 3-D, in one desktop application.</p>
+      </div>
+      <div><h4>Product</h4><a href="../index.html">Overview</a><a href="../features.html">Features</a><a href="../features.html#new">New in build 135</a><a href="../docs.html#release">Release notes</a></div>
+      <div><h4>Learn</h4><a href="../tutorials/index.html">Tutorials</a><a href="../docs.html">Documentation</a><a href="../docs.html#install">Installation</a><a href="../docs.html#keys">Shortcuts</a></div>
+      <div><h4>Contact</h4><a href="mailto:goumritakieddine@gmail.com">Email</a><a href="https://www.linkedin.com/in/taki-eddine-goumri">LinkedIn</a><a href="https://github.com/taki2023">GitHub</a><a href="../about.html">About the developer</a></div>
+    </div>
+    <div class="base"><span>© 2026 Taki Eddine Goumri</span><span>Windows desktop application · build 135</span></div>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=135b" defer></script>
+</body>
+</html>

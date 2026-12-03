@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torvex Lab — flow and heat-transfer simulation</title>
+<meta name="description" content="Torvex Lab is a desktop CFD workbench: sketch, mesh, set the physics and read forces, flow rates and temperatures in 2-D or 3-D.">
+<meta name="theme-color" content="#0a1219">
+<meta property="og:title" content="Torvex Lab — flow and heat-transfer simulation">
+<meta property="og:description" content="Torvex Lab is a desktop CFD workbench: sketch, mesh, set the physics and read forces, flow rates and temperatures in 2-D or 3-D.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css?v=135b">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="dark-top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="30" height="30"><b>Torvex Lab</b><small>build 135</small></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="index.html" aria-current="page">Overview</a><a href="features.html">Features</a><a href="tutorials/index.html">Tutorials</a><a href="docs.html">Documentation</a><a href="about.html">About</a><a class="btn btn-primary" href="tutorials/channel-flow.html">Start learning</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero on-night" aria-labelledby="hero-title">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <a class="hero-tag" href="features.html#new"><b>New</b> Build 135: loft, wind-turbine generator, S2S radiation <span aria-hidden="true">→</span></a>
+    <h1 id="hero-title">Test the design <em>before</em> you build it.</h1>
+    <p class="lead">Torvex Lab is a desktop CFD workbench for engineers. Sketch a part, mesh it, set the physics, and read the forces,
+      flow rates and temperatures — in 2-D or 3-D, in one window.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="tutorials/channel-flow.html">Start the first tutorial <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="features.html">See every feature</a>
+    </div>
+  </div>
+  <p class="hero-note">Live in your browser: particles in the flow past a cylinder, with its vortex street.</p>
+</section>
+
+<section class="proof" aria-label="Accuracy against reference data">
+  <div class="wrap"><ul>
+    <li><a href="tutorials/lid-driven-cavity.html#check"><b>0.5 %</b><span>centreline velocity against Ghia et al. — lid-driven cavity, Re 100 and 1000</span></a></li>
+    <li><a href="tutorials/channel-flow.html#check"><b>0.4 %</b><span>friction factor against the exact solution — laminar channel</span></a></li>
+    <li><a href="tutorials/flow-over-cylinder.html#check"><b>2 %</b><span>drag coefficient against Dennis &amp; Chang — cylinder at Re 20 and 40</span></a></li>
+    <li><a href="docs.html#verification"><b>3 %</b><span>pitot pressure against the Rayleigh formula — Mach 2 bow shock</span></a></li>
+  </ul></div>
+</section>
+
+<section aria-labelledby="apps-h"><div class="wrap">
+  <div class="sec-head split">
+    <div><span class="eyebrow">What it solves</span><h2 id="apps-h">The questions engineers actually ask.</h2></div>
+    <p class="lead">From the first sketch of a component to the check of a finished design: where the losses are, how hot it gets, what the loads will be.</p>
+  </div>
+  <ul class="apps"><li data-reveal style="--d:0.0s"><span class="n">01</span><h3>Heat exchangers and thermal equipment</h3><p>Outlet temperatures, heat duty and pressure drop on both sides; heat conducted through walls and fins; radiation between hot surfaces; where the flow bypasses the surface.</p></li><li data-reveal style="--d:0.06s"><span class="n">02</span><h3>Pumps, fans, turbines and mixers</h3><p>Rotating parts with a moving reference frame, a sliding mesh or an overset mesh; pressure rise, torque and blade loads. A generator builds a wind turbine from its blade table.</p></li><li data-reveal style="--d:0.12s"><span class="n">03</span><h3>Aerodynamics and external flow</h3><p>Lift and drag of profiles, wings and bodies; wakes, separation and vortex shedding; the unsteady loads that make tubes, cables and structures vibrate.</p></li><li data-reveal style="--d:0.0s"><span class="n">04</span><h3>Piping, ducts and valves</h3><p>Pressure losses and flow split in manifolds, bends, contractions and cooling passages — the numbers that size pumps and fans.</p></li><li data-reveal style="--d:0.06s"><span class="n">05</span><h3>Electronics and component cooling</h3><p>Heat-sink, cold-plate and enclosure temperatures under forced or natural convection, with heat flowing from the solids into the coolant.</p></li><li data-reveal style="--d:0.12s"><span class="n">06</span><h3>Buildings and HVAC</h3><p>Ventilation, buoyant plumes and natural convection in rooms and cavities, with gravity and temperature-dependent density.</p></li><li data-reveal style="--d:0.0s"><span class="n">07</span><h3>High-speed and compressible flow</h3><p>Nozzles, intakes and bodies at high Mach number: shocks, total-pressure losses and aerodynamic heating with density-based solvers.</p></li><li data-reveal style="--d:0.06s"><span class="n">08</span><h3>Teaching and verification</h3><p>Every input is visible and every project is a folder of plain text files — a code you can check against textbook and benchmark answers.</p></li></ul>
+</div></section>
+
+<section aria-labelledby="wf-h" style="background:var(--paper-2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head split">
+    <div><span class="eyebrow">How it works</span><h2 id="wf-h">Six steps, one window.</h2></div>
+    <p class="lead">Each step shows whether it is done, needs attention, or is out of date after a change — so a modified geometry never runs with old settings.</p>
+  </div>
+  <div class="flow-tabs" data-reveal>
+    <div role="tablist" aria-label="Workflow steps" aria-orientation="vertical"><button role="tab" id="t-global" aria-controls="p-global" aria-selected="true" tabindex="0"><span class="k">01</span><span class="t">Global definitions</span></button><button role="tab" id="t-geometry" aria-controls="p-geometry" aria-selected="false" tabindex="-1"><span class="k">02</span><span class="t">Geometry</span></button><button role="tab" id="t-mesh" aria-controls="p-mesh" aria-selected="false" tabindex="-1"><span class="k">03</span><span class="t">Mesh</span></button><button role="tab" id="t-physics" aria-controls="p-physics" aria-selected="false" tabindex="-1"><span class="k">04</span><span class="t">Physics</span></button><button role="tab" id="t-calc" aria-controls="p-calc" aria-selected="false" tabindex="-1"><span class="k">05</span><span class="t">Calculation</span></button><button role="tab" id="t-results" aria-controls="p-results" aria-selected="false" tabindex="-1"><span class="k">06</span><span class="t">Results</span></button></div>
+    <div class="panels"><div role="tabpanel" id="p-global" aria-labelledby="t-global"><h3>Set the problem once</h3><p class="muted">Decide what you are solving before you draw anything. Every later step adapts to these choices.</p><ul><li><b>Dimension</b> — 2-D planar, 2-D axisymmetric or 3-D</li><li><b>Time</b> — steady, or transient with a fixed Δt or Δt from a CFL number</li><li><b>Solver</b> — pressure-based (SIMPLE / PISO) or density-based</li><li><b>Energy</b>, <b>gravity</b> and <b>buoyancy</b> switches</li><li><b>Radiation</b> — surface-to-surface (S2S)</li><li><b>Operating pressure</b> and out-of-plane depth for 2-D totals</li></ul><div class="panel-foot"><a class="link-arrow" href="docs.html#global">Read the reference <span>→</span></a><a class="link-arrow" href="tutorials/channel-flow.html#s1">See it in a tutorial <span>→</span></a></div></div><div role="tabpanel" id="p-geometry" aria-labelledby="t-geometry" hidden><h3>Draw it, or bring it in</h3><p class="muted">A constraint-driven 2-D sketcher and a parametric 3-D part modeller, with CAD import when the part already exists.</p><ul><li><b>Sketch</b> — lines, arcs, splines, NURBS, equation curves</li><li><b>Relations &amp; smart dimensions</b> with a live DOF badge</li><li><b>3-D features</b> — extrude, revolve, sweep, loft (boss or cut)</li><li><b>Pattern, mirror, combine, fill</b> and surface split / merge</li><li><b>3-D curves</b> — helix, parametric, curve through points</li><li><b>Import</b> STEP · IGES · BREP · DXF · STL, airfoil library</li></ul><div class="panel-foot"><a class="link-arrow" href="docs.html#geometry">Read the reference <span>→</span></a><a class="link-arrow" href="tutorials/lid-driven-cavity.html#s2">See it in a tutorial <span>→</span></a></div></div><div role="tabpanel" id="p-mesh" aria-labelledby="t-mesh" hidden><h3>Cells where they count</h3><p class="muted">Unstructured meshes with boundary layers set by the first-cell height, and quality reported after every build.</p><ul><li><b>2-D</b> — triangles, all-quad or quad-dominant</li><li><b>3-D</b> — tetrahedra with prism inflation layers</li><li><b>Local refinement</b> along curves, on surfaces or inside bodies</li><li><b>Smoothing</b> and a maximum aspect-ratio target</li><li><b>Quality panel</b> — skewness, non-orthogonality, bad cells shown in the view</li><li><b>Conformal</b> meshes across shared curves and faces</li></ul><div class="panel-foot"><a class="link-arrow" href="docs.html#mesh">Read the reference <span>→</span></a><a class="link-arrow" href="tutorials/flow-over-cylinder.html#s3">See it in a tutorial <span>→</span></a></div></div><div role="tabpanel" id="p-physics" aria-labelledby="t-physics" hidden><h3>Materials, boundaries, motion</h3><p class="muted">Assign fluids and solids from the library, set the boundaries, add rotating zones. Validate checks the whole set-up.</p><ul><li><b>Materials</b> — fluids and conducting solids, constant or ideal-gas density</li><li><b>Inlets</b> — velocity, mass / volume flow, total pressure, profile, supersonic</li><li><b>Outlets</b> — pressure, outflow, non-reflecting, far-field</li><li><b>Walls</b> — no-slip, slip, moving, shear; fixed T, flux, convection, radiation</li><li><b>Rotating zones</b> — MRF, sliding mesh, overset; fitted to the rotor</li><li><b>Time-dependent values</b> — any boundary value as an expression of t</li></ul><div class="panel-foot"><a class="link-arrow" href="docs.html#physics">Read the reference <span>→</span></a><a class="link-arrow" href="tutorials/heat-exchanger.html#s4">See it in a tutorial <span>→</span></a></div></div><div role="tabpanel" id="p-calc" aria-labelledby="t-calc" hidden><h3>Run and watch it converge</h3><p class="muted">The solver runs in its own process, so the window stays responsive and you can read results while it computes.</p><ul><li><b>Residual table</b> — one tolerance and one tick per equation</li><li><b>Monitors</b> of any global or user-defined variable, drawn live</li><li><b>Stop criteria</b> on monitors: a settled value or a settled mean</li><li><b>Initialization</b> with patches in chosen regions</li><li><b>Pause / Resume / Stop</b> without losing the solution</li><li><b>Save and load state</b> to restart from converged fields</li></ul><div class="panel-foot"><a class="link-arrow" href="docs.html#calc">Read the reference <span>→</span></a><a class="link-arrow" href="tutorials/lid-driven-cavity.html#s5">See it in a tutorial <span>→</span></a></div></div><div role="tabpanel" id="p-results" aria-labelledby="t-results" hidden><h3>Read the numbers that matter</h3><p class="muted">Figures built from layers, engineering quantities on any surface, and data you can take elsewhere.</p><ul><li><b>Contours</b> on cut planes and surfaces, vectors, streamlines</li><li><b>Particles</b>, iso-surfaces (Q-criterion), slice series, threshold</li><li><b>Line plots</b> and profile series along any line</li><li><b>Volume &amp; surface reports</b> — forces, flow rates, heat, y⁺</li><li><b>Videos</b> of transient runs (MP4 / GIF)</li><li><b>Export</b> plot data, fields (VTU / CGNS) and tables (CSV / Excel)</li></ul><div class="panel-foot"><a class="link-arrow" href="docs.html#results">Read the reference <span>→</span></a><a class="link-arrow" href="tutorials/channel-flow.html#s6">See it in a tutorial <span>→</span></a></div></div></div>
+  </div>
+</div></section>
+
+<section aria-labelledby="app-h"><div class="wrap">
+  <div class="sec-head split">
+    <div><span class="eyebrow">The application</span><h2 id="app-h">Built like an engineering tool.</h2></div>
+    <p class="lead">A native Windows application. The solver runs in its own process, so the interface stays responsive during long runs and results can be opened while it computes.</p>
+  </div>
+  <div class="shots">
+    <figure data-reveal><div class="window"><div class="bar"><i></i><i></i><i></i><span>Results · 3-D</span></div>
+      <img src="assets/img/screen-3d-results.jpg" alt="3-D results: velocity-magnitude contour on a cut plane through a duct, with the layer panel and the time bar" loading="lazy" width="1084" height="768"></div>
+      <figcaption>Velocity on a cut plane through a duct, with the layer stack and the time bar of a transient run.</figcaption></figure>
+    <figure data-reveal style="--d:.1s"><div class="window"><div class="bar"><i></i><i></i><i></i><span>Calculation</span></div>
+      <img src="assets/img/screen-monitors.jpg" alt="Calculation step: residual table with per-equation tolerances, monitors and live monitor graphs" loading="lazy" width="1036" height="628"></div>
+      <figcaption>Convergence on your own terms: inlet pressure and mass imbalance monitored live and used to stop the run.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="on-night" aria-labelledby="new-h"><div class="wrap">
+  <div class="sec-head split">
+    <div><span class="eyebrow">New in build 135</span><h2 id="new-h">What changed since the last site update.</h2></div>
+    <p class="lead">Part modelling caught up with real components, heat transfer gained radiation, and post-processing learned to read wakes.</p>
+  </div>
+  <div class="news"><div data-reveal style="--d:0.0s"><span class="tag c">Geometry</span><h3>Loft and sweep</h3><p>Solids through profiles on several planes (square to circle, nozzles), or swept along a path — pipes, bent ducts, coils.</p></div><div data-reveal style="--d:0.06s"><span class="tag c">Geometry</span><h3>Pattern, mirror, combine</h3><p>Repeat bodies in a row, a grid or around an axis; mirror about any plane; union, subtract or intersect bodies.</p></div><div data-reveal style="--d:0.12s"><span class="tag c">Geometry</span><h3>Fill and surface tools</h3><p>Fill the bore of a pipe to get its fluid as a separate volume. Merge, cut, or split surfaces for boundary conditions.</p></div><div data-reveal style="--d:0.0s"><span class="tag c">Geometry</span><h3>3-D curves</h3><p>Helix and spiral with variable pitch and taper, parametric x(t), y(t), z(t), and curves through picked points — as sweep paths.</p></div><div data-reveal style="--d:0.06s"><span class="tag c">Generator</span><h3>Wind turbine</h3><p>Blade table (r, chord, twist, airfoil) from Excel → blades, hub, nacelle, tower, air domain and rotating zone. Optional periodic sector.</p></div><div data-reveal style="--d:0.12s"><span class="tag h">Heat</span><h3>Surface-to-surface radiation</h3><p>Grey diffuse radiation between walls with view factors and shadowing — also across empty gaps between solids.</p></div><div data-reveal style="--d:0.0s"><span class="tag c">Physics</span><h3>Rotating zone fitted to the rotor</h3><p>Pick the rotor: axis, centre, radius and length are found from its shape and the clearance to the nearest wall.</p></div><div data-reveal style="--d:0.06s"><span class="tag c">Mesh</span><h3>Mesh quality panel</h3><p>Skewness, aspect ratio, non-orthogonality and volume ratio, with the bad cells highlighted in the 3-D view.</p></div><div data-reveal style="--d:0.12s"><span class="tag c">Results</span><h3>Slice series, threshold, profile series</h3><p>Wake cross-sections on one colour range, regions where a field lies between two values, several profiles on one chart.</p></div></div>
+  <div class="actions"><a class="btn btn-light" href="features.html">Full feature list <span class="arr">→</span></a><a class="btn btn-ghost" href="docs.html#release">Release notes</a></div>
+</div></section>
+
+<section aria-labelledby="phys-h"><div class="wrap">
+  <div class="sec-head split">
+    <div><span class="eyebrow">Physics and numerics</span><h2 id="phys-h">Written from the equations up.</h2></div>
+    <p class="lead">Cell-centred finite volumes on unstructured meshes — six solvers sharing one interface, one residual table and one set of monitors.</p>
+  </div>
+  <dl class="defs">
+    <div data-reveal><dt>Incompressible and low-Mach</dt><dd>Pressure-based SIMPLE, SIMPLEC, PISO and PIMPLE with Rhie–Chow interpolation; ideal-gas density for heated flows; steady and transient.</dd></div>
+    <div data-reveal style="--d:.05s"><dt>Compressible</dt><dd>Density-based HLLC, Roe, AUSM⁺-up, HLLE and Rusanov fluxes; MUSCL with limiters; Runge–Kutta or implicit dual time stepping; low-Mach preconditioning in 2-D.</dd></div>
+    <div data-reveal style="--d:.1s"><dt>Turbulence</dt><dd>k–ε with wall functions, Wilcox k–ω, Menter k–ω SST and Spalart–Allmaras, with automatic wall treatment. One model per fluid.</dd></div>
+    <div data-reveal><dt>Heat transfer</dt><dd>Convection, conduction in solids (conjugate), Boussinesq buoyancy, contact resistance, wall convection and radiation, surface-to-surface radiation.</dd></div>
+    <div data-reveal style="--d:.05s"><dt>Moving parts</dt><dd>Moving reference frame, sliding mesh with a conservative interface, and overset meshes — in both the pressure- and density-based 3-D solvers.</dd></div>
+    <div data-reveal style="--d:.1s"><dt>Engineering quantities</dt><dd>Forces, torque, flow rates, averages, y⁺ and heat flows on any surface, combined in your own expressions and monitored during the run.</dd></div>
+  </dl>
+</div></section>
+
+<section aria-labelledby="tut-h" style="background:var(--paper-2);border-top:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head split">
+    <div><span class="eyebrow">Tutorials</span><h2 id="tut-h">Learn it on problems with known answers.</h2></div>
+    <p class="lead">Each tutorial walks through the six steps with every value you need to type, and ends by checking your result against the reference.</p>
+  </div>
+  <ul class="tuts">
+    <li data-reveal><a class="tut" href="tutorials/channel-flow.html"><div class="pic"><img src="assets/cases/channel-flow/thumb.jpg" alt="" loading="lazy"></div><div class="body"><div class="meta"><span class="chip lv1">Beginner</span><span class="chip">2-D</span><span class="chip">≈ 15 min</span></div><h3>Laminar channel flow</h3><p>Your first simulation: a velocity profile and a pressure drop with an exact answer.</p></div></a></li>
+    <li data-reveal style="--d:.06s"><a class="tut" href="tutorials/lid-driven-cavity.html"><div class="pic"><img src="assets/cases/lid-driven-cavity/thumb.jpg" alt="" loading="lazy"></div><div class="body"><div class="meta"><span class="chip lv1">Beginner</span><span class="chip">2-D</span><span class="chip">≈ 20 min</span></div><h3>Lid-driven cavity</h3><p>Moving walls, closed domains and reading profiles along a line.</p></div></a></li>
+    <li data-reveal style="--d:.12s"><a class="tut" href="tutorials/flow-over-cylinder.html"><div class="pic"><img src="assets/cases/flow-over-cylinder/thumb.jpg" alt="" loading="lazy"></div><div class="body"><div class="meta"><span class="chip lv2">Intermediate</span><span class="chip">2-D</span><span class="chip">≈ 30 min</span></div><h3>Flow over a cylinder</h3><p>Refinement, inflation layers and drag from a global variable.</p></div></a></li>
+  </ul>
+  <div class="actions"><a class="btn btn-primary" href="tutorials/index.html">All tutorials <span class="arr">→</span></a></div>
+</div></section>
+
+<section aria-labelledby="io-h"><div class="wrap">
+  <div class="sec-head split">
+    <div><span class="eyebrow">Files in, files out</span><h2 id="io-h">Works with the rest of your toolchain.</h2></div>
+    <p class="lead">Projects are folders of plain text — <code>project.json</code>, CSV meshes and results — readable without the software.</p>
+  </div>
+  <div class="formats">
+    <div data-reveal><h4>CAD import</h4><p>STEP · IGES · BREP · DXF</p></div>
+    <div data-reveal style="--d:.05s"><h4>Mesh import</h4><p>MSH · CGNS · VTU/VTK · UNV · MED · BDF · STL</p></div>
+    <div data-reveal style="--d:.1s"><h4>Geometry &amp; mesh export</h4><p>STEP · IGES · BREP · STL · DXF · MSH 4.1/2.2 · CGNS</p></div>
+    <div data-reveal style="--d:.15s"><h4>Results export</h4><p>VTU/VTK + PVD · CGNS · CSV · TXT · XLSX · PNG · MP4 · GIF</p></div>
+  </div>
+</div></section>
+
+<section class="cta" aria-labelledby="cta-h"><div class="wrap">
+  <div><span class="eyebrow">Get in touch</span><h2 id="cta-h">Have a flow or thermal problem?</h2><p class="lead" style="margin-top:14px">Describe the component and the question you need answered, or ask for a copy of the application.</p></div>
+  <div class="actions"><a class="btn btn-primary" href="mailto:goumritakieddine@gmail.com">Email the developer <span class="arr">→</span></a><a class="btn btn-ghost" href="about.html">About</a></div>
+</div></section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="30" height="30"><b>Torvex Lab</b><small>build 135</small></a>
+        <p>Flow and heat-transfer simulation for engineering design. 2-D, axisymmetric and 3-D, in one desktop application.</p>
+      </div>
+      <div><h4>Product</h4><a href="index.html">Overview</a><a href="features.html">Features</a><a href="features.html#new">New in build 135</a><a href="docs.html#release">Release notes</a></div>
+      <div><h4>Learn</h4><a href="tutorials/index.html">Tutorials</a><a href="docs.html">Documentation</a><a href="docs.html#install">Installation</a><a href="docs.html#keys">Shortcuts</a></div>
+      <div><h4>Contact</h4><a href="mailto:goumritakieddine@gmail.com">Email</a><a href="https://www.linkedin.com/in/taki-eddine-goumri">LinkedIn</a><a href="https://github.com/taki2023">GitHub</a><a href="about.html">About the developer</a></div>
+    </div>
+    <div class="base"><span>© 2026 Taki Eddine Goumri</span><span>Windows desktop application · build 135</span></div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=135b" defer></script>
+</body>
+</html>
