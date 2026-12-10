@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account · Torvex Lab</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="account.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="logo.png" alt="" width="34" height="34"><span><b class="tor">Tor</b><b class="vex">vex</b> Lab</span></a>
+  <nav class="bar-nav"><a href="/#home">Overview</a><a href="/#features">Features</a><a href="/#tutorials">Tutorials</a><a href="/#docs">Documentation</a><a href="/#home:pricing">Pricing</a></nav>
+  <span class="grow"></span>
+  <a class="bar-link" id="bar-signin" href="account.html">Sign in</a>
+  <div class="menu" id="menu" hidden>
+    <button class="acct-btn" id="avatar-btn" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="avatar"></span><span id="menu-first">Profile</span><svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <div class="menu-pop" id="menu-pop" hidden>
+      <div class="menu-who"><b id="menu-name"></b><span id="menu-email"></span></div>
+      <a href="account.html">My account</a>
+      <a href="/">Home</a>
+      <button id="signout">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-loading" class="loading"><span class="spin"></span>Loading your account…</section>
+
+
+  <!-- ==================== SIGN IN ==================== -->
+  <section id="view-login" class="card auth" hidden>
+    <div class="tabs">
+      <button class="tab active" id="tab-login-a">Sign in</button>
+      <button class="tab" id="tab-signup-a">Create account</button>
+    </div>
+    <label>Email<input id="login-email" type="email" autocomplete="email" placeholder="you@company.com"></label>
+    <label>Password<input id="login-pw" type="password" autocomplete="current-password" placeholder="Your password"></label>
+    <button id="login-btn" class="primary">Sign in</button>
+    <p id="login-msg" class="msg"></p>
+    <p class="alt-line"><button class="link" id="magic-btn">Forgot your password?</button></p>
+  </section>
+
+  <!-- ==================== CREATE ACCOUNT ==================== -->
+  <section id="view-signup" class="card auth wide" hidden>
+    <div class="tabs">
+      <button class="tab" id="tab-login-b">Sign in</button>
+      <button class="tab active" id="tab-signup-b">Create account</button>
+    </div>
+    <div class="row2">
+      <label>First name<input id="signup-first" autocomplete="given-name"></label>
+      <label>Last name<input id="signup-last" autocomplete="family-name"></label>
+    </div>
+    <label>Email<input id="signup-email" type="email" autocomplete="email" placeholder="you@company.com"></label>
+    <span class="lbl">You are</span>
+    <div class="chips" id="signup-profile">
+      <label><input type="radio" name="profile" value="Student"><span>Student</span></label>
+      <label><input type="radio" name="profile" value="Researcher / PhD"><span>Researcher / PhD</span></label>
+      <label><input type="radio" name="profile" value="Engineer (industry)"><span>Engineer</span></label>
+      <label><input type="radio" name="profile" value="Teacher / lecturer"><span>Teacher</span></label>
+      <label><input type="radio" name="profile" value="Other"><span>Other</span></label>
+    </div>
+    <label>Field<select id="signup-field">
+      <option value="">Choose…</option>
+      <option>HVAC and building energy</option><option>Aerospace</option><option>Automotive</option>
+      <option>Energy and power</option><option>Turbomachinery and pumps</option><option>Wind energy</option>
+      <option>Electronics cooling</option><option>Chemical and process</option><option>Civil and environmental</option>
+      <option>Biomedical</option><option>Marine</option><option>Education and teaching</option><option>Other</option>
+    </select></label>
+    <label>Password<input id="signup-pw" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+    <button id="signup-btn" class="primary">Create free account</button>
+    <p id="signup-msg" class="msg"></p>
+    <p class="fineprint">By creating an account you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+  </section>
+
+  <!-- ==================== SET PASSWORD (first sign-in via link) ==================== -->
+  <section id="view-setpw" class="card auth" hidden>
+    <h1>Set a password</h1>
+    <p class="sub">You signed in with a link. Set a password so you can sign in directly next time.</p>
+    <label>New password<input id="setpw" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+    <button id="setpw-btn" class="primary">Save password</button>
+    <button class="link" id="setpw-skip">Skip for now</button>
+    <p id="setpw-msg" class="msg"></p>
+  </section>
+
+  <!-- ==================== DASHBOARD ==================== -->
+  <section id="view-dash" hidden>
+    <div class="dash-head">
+      <div>
+        <h1 id="hello">Your account</h1>
+        <p class="sub" id="whoami"></p>
+      </div>
+      <div class="head-actions">
+        <a class="primary alt" id="buy-btn" href="#" hidden>Get Torvex Lab Pro — $149/yr</a>
+      </div>
+    </div>
+
+    <div class="card" id="downloads-card" hidden>
+      <div class="dl-head">
+        <h2>Downloads</h2>
+        <label class="dl-ver">Version <select id="dl-version"></select></label>
+      </div>
+      <div class="dl-systems" id="dl-systems"></div>
+      <p class="msg" id="dl-msg"></p>
+      <p class="note" id="dl-notes"></p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Subscription</h2>
+        <div class="kv"><span>Plan</span><b id="k-plan">—</b></div>
+        <div class="kv"><span>Status</span><b id="k-status">—</b></div>
+        <div class="kv"><span>Days left</span><b id="k-days">—</b></div>
+        <div class="kv"><span id="k-next-label">Next billing</span><b id="k-next">—</b></div>
+        <div class="bar-track"><div class="bar-fill" id="k-bar"></div></div>
+        <p class="note" id="k-note"></p>
+        <a class="link" id="invoices-link" href="#" target="_blank" rel="noopener">View invoices &amp; payment details →</a>
+      </div>
+
+      <div class="card">
+        <h2>Computers <span class="count" id="seat-count"></span></h2>
+        <p class="sub">Your licence can be active on a set number of computers. Remove one to free a seat.</p>
+        <ul class="machines" id="machines"></ul>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Offline activation</h2>
+        <p class="sub">For a computer with no internet: in its copy of Torvex Lab open <b>Account &amp; Licence ▸ Use an
+          offline licence file</b>, copy the computer code it shows, paste it here and download the file.</p>
+        <label>Computer code<input id="offline-code" placeholder="e.g. 3f9a1c…"></label>
+        <label>Label (optional)<input id="offline-name" placeholder="Lab workstation"></label>
+        <button id="offline-btn" class="primary">Download licence file</button>
+        <p id="offline-msg" class="msg"></p>
+      </div>
+
+      <div class="card">
+        <h2>Security</h2>
+        <p class="sub">Change the password you use to sign into the app and this page.</p>
+        <label>New password<input id="chpw" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+        <button id="chpw-btn" class="primary">Update password</button>
+        <p id="chpw-msg" class="msg"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>try{Paddle.Initialize({token:"live_27a8088cf21cd6110e74574b178"});}catch(e){}</script>
+<script>window.TORVEX_API_BASE = "https://torvex-licensing.onrender.com";</script>
+<script src="account.js"></script>
+</body>
+</html>
