@@ -6,15 +6,21 @@ const PRICE_ID = "pri_01m93pf9w4v67bc4xwqdm3tm1r";
 
 const $ = (id) => document.getElementById(id);
 
+function getToken() { try { return localStorage.getItem("tvx_token") || ""; } catch (e) { return ""; } }
+function setToken(t) { try { t ? localStorage.setItem("tvx_token", t) : localStorage.removeItem("tvx_token"); } catch (e) {} }
+
 async function api(path, opts = {}) {
+  const headers = opts.body ? { "Content-Type": "application/json" } : {};
+  if (getToken()) headers.Authorization = "Bearer " + getToken();
   const res = await fetch(API_BASE + path, {
     method: opts.method || "GET",
-    headers: opts.body ? { "Content-Type": "application/json" } : {},
+    headers,
     body: opts.body ? JSON.stringify(opts.body) : undefined,
     credentials: "include",
   });
   let data = {};
   try { data = await res.json(); } catch (e) {}
+  if (data && data.token) setToken(data.token);
   if (!res.ok) throw Object.assign(new Error(data.message || "Something went wrong."), { code: data.error, status: res.status });
   return data;
 }
@@ -253,6 +259,7 @@ $("offline-btn").onclick = async () => {
 
 $("signout").onclick = async () => {
   try { await api("/portal/logout", { method: "POST" }); } catch (e) {}
+  setToken("");
   try { localStorage.removeItem("tvx_user"); } catch (e) {}
   show("view-login");
 };
