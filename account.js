@@ -1,11 +1,8 @@
 "use strict";
-/* Torvex Lab client space.
- * Talks to the licence server. Set API_BASE to your server. When the portal is served from the same registrable
- * domain as the API (torvexlab.com + api.torvexlab.com) the session cookie is sent automatically.
- * For local testing, serve both from the same origin (the dev server mounts this folder at /account). */
-const API_BASE = (window.TORVEX_API_BASE !== undefined) ? window.TORVEX_API_BASE : "";   // "" = same origin
-const INVOICES_URL = "https://www.paddle.com";   // replaced per-customer if the API returns one
-const PRICE_ID = "pri_01m93pf9w4v67bc4xwqdm3tm1r";   // Paddle price for the annual licence
+
+const API_BASE = (window.TORVEX_API_BASE !== undefined) ? window.TORVEX_API_BASE : "";
+const INVOICES_URL = "https://www.paddle.com";
+const PRICE_ID = "pri_01m93pf9w4v67bc4xwqdm3tm1r";
 
 const $ = (id) => document.getElementById(id);
 
@@ -35,7 +32,6 @@ function fmtDate(ts) {
 }
 const PLAN_NAME = { demo: "Demo", trial: "Trial", pro: "Full version", academic: "Academic" };
 
-// ---------------------------------------------------------------- dashboard
 function renderDash(me) {
   const first = me.first_name || (me.name || "").split(" ")[0] || "";
   $("whoami").textContent = me.email;
@@ -74,7 +70,6 @@ function renderDash(me) {
   $("k-next-label").textContent = cancelled ? "Access until" : "Next billing";
   $("k-next").textContent = fmtDate(L.expires_at);
 
-  // progress bar over a year
   const frac = (days === null) ? 1 : Math.max(0, Math.min(1, days / 365));
   const bar = $("k-bar"); bar.style.width = Math.round(frac * 100) + "%";
   bar.classList.toggle("low", days !== null && days <= 21);
@@ -82,7 +77,6 @@ function renderDash(me) {
     ? "Your subscription is cancelled but stays active until the date above."
     : (days !== null && days <= 21 ? "Your subscription renews soon." : "");
 
-  // machines
   const ul = $("machines"); ul.innerHTML = "";
   $("seat-count").textContent = `(${L.seats_used} / ${L.seats} used)`;
   if (!L.machines.length) ul.innerHTML = '<li class="empty">No activated computers yet.</li>';
@@ -113,7 +107,6 @@ function openCheckout() {
   if (window.Paddle) Paddle.Checkout.open({ items: [{ priceId: PRICE_ID, quantity: 1 }], customer: CURRENT_EMAIL ? { email: CURRENT_EMAIL } : undefined });
 }
 
-// ask the server for a short-lived link, then let the browser download it without leaving the page
 async function startDownload(app, version, system, btn, out) {
   if (btn.dataset.busy) return;
   btn.dataset.busy = "1";
@@ -138,7 +131,6 @@ async function startDownload(app, version, system, btn, out) {
   }
 }
 
-// every published version; for each, one row per operating system with its downloads
 async function loadDownloads() {
   let data;
   try { data = await api("/portal/releases"); } catch (e) { return; }
@@ -177,7 +169,6 @@ async function loadDownloads() {
 }
 
 async function refresh() {
-  // the free server sleeps when idle and takes up to a minute to wake up: say so instead of spinning silently
   const slow = setTimeout(() => { const v = $("view-loading"); if (v && !v.hidden) v.lastChild.textContent = "Waking up the server, this can take up to a minute…"; }, 4000);
   let me;
   try { me = await api("/portal/me"); } finally { clearTimeout(slow); }
@@ -193,7 +184,6 @@ async function removeMachine(id, btn) {
   catch (e) { btn.disabled = false; alert(e.message); }
 }
 
-// ---------------------------------------------------------------- actions
 $("login-btn").onclick = async () => {
   msg($("login-msg"), "Signing in…");
   try {
@@ -273,7 +263,6 @@ $("avatar-btn").onclick = (e) => {
 document.addEventListener("click", (e) => { if (!$("menu").contains(e.target)) $("menu-pop").hidden = true; });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("menu-pop").hidden = true; });
 
-// ---------------------------------------------------------------- boot: consume a ?magic= link, else try the session
 (async function boot() {
   const params = new URLSearchParams(location.search);
   const magic = params.get("magic");
@@ -283,7 +272,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("menu-po
       history.replaceState({}, "", location.pathname);
       await refresh();
       return;
-    } catch (e) { /* fall through to login */ }
+    } catch (e) {  }
   }
   try { await refresh(); }
   catch (e) {

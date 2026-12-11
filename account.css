@@ -18,6 +18,7 @@ h2{font-family:var(--f-display);font-size:1.1rem;margin:0 0 10px}
 .bar{display:flex;align-items:center;gap:12px;padding:12px 24px;background:var(--ink);color:#fff}
 .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--f-display);font-weight:700;color:#fff;font-size:1.15rem}
 .brand:hover{text-decoration:none}
+.brand .logo-mark{width:34px;height:34px}.brand .logo-word{height:17px;width:auto}
 .brand .tor{color:#3cc4e0;font-weight:700}
 .bar-nav{display:flex;gap:2px;margin-left:18px}
 .bar-nav a{color:#c9d6de;font-size:.92rem;padding:7px 11px;border-radius:7px}
@@ -81,7 +82,6 @@ button{font:inherit;cursor:pointer}
 .remove:hover{border-color:var(--warm)}
 .empty{color:var(--muted);font-size:.9rem;padding:12px 0}
 
-/* auth tabs */
 .tabs{display:flex;gap:4px;margin:0 0 18px;border-bottom:1px solid var(--rule)}
 .tab{flex:1;background:none;border:none;padding:11px 8px;font-family:var(--f-display);font-weight:600;font-size:1rem;
   color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -89,7 +89,6 @@ button{font:inherit;cursor:pointer}
 .tab.active{color:var(--ocean);border-bottom-color:var(--ocean)}
 .alt-line{margin-top:14px;font-size:.85rem}
 
-/* header account menu */
 .bar-link{color:#fff;background:#fff;color:var(--ink);padding:7px 14px;border-radius:var(--r-s);font-weight:600;font-size:.9rem}
 .bar-link:hover{text-decoration:none;background:#dff3f9}
 .bar-link[hidden],.menu[hidden],.menu-pop[hidden]{display:none}
@@ -108,7 +107,6 @@ button{font:inherit;cursor:pointer}
   border-radius:var(--r-s);font-size:.92rem}
 .menu-pop a:hover,.menu-pop button:hover{background:var(--paper);text-decoration:none}
 
-/* signup extras */
 .auth.wide{max-width:520px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .lbl{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 6px}
@@ -126,7 +124,6 @@ select{width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--rule);
 .brand .vex{color:#ff8a4c;font-weight:700}
 .auth .primary{width:100%;padding:12px 18px}
 
-/* downloads */
 .card[hidden]{display:none}
 .dl-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
 .dl-head h2{margin:0}
