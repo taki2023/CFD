@@ -26,7 +26,7 @@ async function api(path, opts = {}) {
 }
 
 function show(view) {
-  for (const v of ["view-loading", "view-login", "view-signup", "view-setpw", "view-dash"]) $(v).hidden = (v !== view);
+  for (const v of ["view-loading", "view-login", "view-signup", "view-verify", "view-setpw", "view-dash"]) $(v).hidden = (v !== view);
   const inside = (view === "view-dash" || view === "view-setpw");
   $("menu").hidden = !inside; $("bar-signin").hidden = inside || view === "view-loading";
   if (!inside) $("menu-pop").hidden = true;
@@ -195,7 +195,10 @@ $("login-btn").onclick = async () => {
   try {
     await api("/portal/login", { method: "POST", body: { email: $("login-email").value.trim(), password: $("login-pw").value } });
     await refresh();
-  } catch (e) { msg($("login-msg"), e.message, "err"); }
+  } catch (e) {
+    if (e.code === "not_verified") return goVerify($("login-email").value.trim(), e.message);
+    msg($("login-msg"), e.message, "err");
+  }
 };
 $("login-pw").addEventListener("keydown", e => { if (e.key === "Enter") $("login-btn").click(); });
 
@@ -206,6 +209,32 @@ $("magic-btn").onclick = async () => {
     msg($("login-msg"), "If that email has an account, a sign-in link is on its way.", "ok"); }
   catch (e) { msg($("login-msg"), e.message, "err"); }
 };
+
+let verifyEmail = "";
+function goVerify(email, note) {
+  verifyEmail = email;
+  $("verify-email").textContent = email;
+  $("verify-code").value = "";
+  msg($("verify-msg"), note || "", note ? "ok" : "");
+  show("view-verify");
+  $("verify-code").focus();
+}
+$("verify-btn").onclick = async () => {
+  const code = $("verify-code").value.replace(/\D/g, "");
+  if (code.length !== 6) return msg($("verify-msg"), "Enter the 6-digit code from the email.", "err");
+  msg($("verify-msg"), "Checking…");
+  try {
+    await api("/portal/verify", { method: "POST", body: { email: verifyEmail, code } });
+    await refresh();
+  } catch (e) { msg($("verify-msg"), e.message, "err"); }
+};
+$("verify-code").addEventListener("keydown", e => { if (e.key === "Enter") $("verify-btn").click(); });
+$("verify-resend").onclick = async () => {
+  try { await api("/portal/resend-code", { method: "POST", body: { email: verifyEmail } });
+    msg($("verify-msg"), "A new code is on its way. Check your spam folder too.", "ok"); }
+  catch (e) { msg($("verify-msg"), e.message, "err"); }
+};
+$("verify-back").onclick = () => { msg($("login-msg"), ""); show("view-login"); };
 
 const goSignup = () => { msg($("signup-msg"), ""); show("view-signup"); };
 const goLogin = () => { msg($("login-msg"), ""); show("view-login"); };
@@ -226,7 +255,8 @@ $("signup-btn").onclick = async () => {
   if (!field) return msg(m, "Choose your field.", "err");
   if (pw.length < 8) return msg(m, "Password must be at least 8 characters.", "err");
   try {
-    await api("/portal/signup", { method: "POST", body: { email, password: pw, first_name, last_name, profile: prof.value, field } });
+    const d = await api("/portal/signup", { method: "POST", body: { email, password: pw, first_name, last_name, profile: prof.value, field } });
+    if (d.verify) return goVerify(d.email || email);
     await refresh();
   } catch (e) { msg($("signup-msg"), e.message, "err"); }
 };

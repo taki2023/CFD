@@ -73,6 +73,16 @@
     <p class="fineprint">By creating an account you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
   </section>
 
+  <section id="view-verify" class="card auth" hidden>
+    <h1>Check your email</h1>
+    <p class="sub">We sent a 6-digit code to <b id="verify-email"></b>. Enter it to activate your account.</p>
+    <label>Code<input id="verify-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></label>
+    <button id="verify-btn" class="primary">Activate account</button>
+    <button class="link" id="verify-resend">Send a new code</button>
+    <button class="link" id="verify-back">Back to sign in</button>
+    <p id="verify-msg" class="msg"></p>
+  </section>
+
   <section id="view-setpw" class="card auth" hidden>
     <h1>Set a password</h1>
     <p class="sub">You signed in with a link. Set a password so you can sign in directly next time.</p>
