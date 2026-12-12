@@ -2,8 +2,8 @@
   --paper:#f6f5f1; --card:#fff; --ink:#0d1821; --muted:#5b6a76; --rule:#e7e4dc;
   --ocean:#087a9e; --ocean-ink:#064e66; --ocean-soft:#e4f4f9; --warm:#d9480f;
   --ok:#0f8a5f; --ok-soft:#e6f6ef; --r:10px; --r-s:6px; --wrap:980px;
-  --f-body:"Source Sans 3","Segoe UI",Roboto,sans-serif;
-  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,sans-serif;
+  --f-display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
   --shadow:0 1px 0 rgba(13,24,33,.04), 0 8px 24px -12px rgba(13,24,33,.18);
 }
 *{box-sizing:border-box}
