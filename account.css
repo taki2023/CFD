@@ -143,3 +143,7 @@ select{width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--rule);
 .primary .lock{display:inline-block;margin-left:6px;opacity:.75;font-size:.85em}
 #dl-notes{white-space:pre-line;margin-top:14px}
 @media(max-width:600px){.dl-sys .acts{width:100%}.dl-sys .acts .primary{flex:1}}
+
+.menu-pop a,.menu-pop button{display:flex;align-items:center;gap:10px}
+.menu-pop .mi{width:18px;height:18px;flex:none;color:var(--muted)}
+.menu-pop a:hover .mi,.menu-pop button:hover .mi{color:var(--ocean)}
