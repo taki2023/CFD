@@ -662,6 +662,8 @@ section h2 { margin-bottom: clamp(28px, 3.5vw, 44px); }
 .gallery figure { flex: 0 0 auto; width: min(520px, 82vw); margin: 0; scroll-snap-align: start; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 14px; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .gallery figure:hover img { transform: translateY(-3px); box-shadow: 0 24px 40px -26px rgba(13,24,33,.4); }
+.gal-link { display: block; flex: 0 0 auto; color: inherit; text-decoration: none; scroll-snap-align: start; }
+.gal-link:hover figcaption { color: var(--ocean); }
 .gallery figcaption { font: 500 .78rem/1.4 var(--f-mono); color: var(--ink-3); margin-top: 12px; }
 
 .spec-wrap { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
@@ -876,12 +878,12 @@ html.u-pro .plan .btn[data-for="guest"], html.u-free .plan .btn[data-for="guest"
 <div class="gal-nav"><button aria-label="Previous" class="gal-btn" data-dir="-1" type="button">←</button><button aria-label="Next" class="gal-btn" data-dir="1" type="button">→</button></div></div>
 </div>
 <div aria-label="Result images" class="gallery" tabindex="0">
-<figure><img alt="Velocity and streamlines in a lid-driven cavity at Re 1000" data-asset="assets/cases/lid-driven-cavity/field_re1000.webp" loading="lazy"/><figcaption>Lid-driven cavity · Re 1000</figcaption></figure>
-<figure><img alt="Water column collapsing in a tank, six snapshots" data-asset="assets/cases/dam-break/frames.webp" loading="lazy"/><figcaption>Dam break · VOF</figcaption></figure>
-<figure><img alt="Developing velocity profiles in a channel" data-asset="assets/cases/channel-flow/profiles.webp" loading="lazy"/><figcaption>Developing channel flow</figcaption></figure>
-<figure><img alt="Centreline velocity profiles compared with Ghia et al." data-asset="assets/cases/lid-driven-cavity/profiles.webp" loading="lazy"/><figcaption>Cavity profiles vs Ghia et al.</figcaption></figure>
-<figure><img alt="Dam-break free surface compared with OpenFOAM" data-asset="assets/cases/dam-break/interface.webp" loading="lazy"/><figcaption>Dam-break free surface vs OpenFOAM</figcaption></figure>
-<figure><img alt="Velocity and streamlines in a lid-driven cavity at Re 100" data-asset="assets/cases/lid-driven-cavity/field_re100.webp" loading="lazy"/><figcaption>Lid-driven cavity · Re 100</figcaption></figure>
+<a class="gal-link" href="#tutorials/lid-driven-cavity"><figure><img alt="Velocity and streamlines in a lid-driven cavity at Re 1000" data-asset="assets/cases/lid-driven-cavity/field_re1000.webp" loading="lazy"/><figcaption>Lid-driven cavity · Re 1000</figcaption></figure></a>
+<a class="gal-link" href="#tutorials/dam-break"><figure><img alt="Water column collapsing in a tank, six snapshots" data-asset="assets/cases/dam-break/frames.webp" loading="lazy"/><figcaption>Dam break · VOF</figcaption></figure></a>
+<a class="gal-link" href="#tutorials/channel-flow"><figure><img alt="Developing velocity profiles in a channel" data-asset="assets/cases/channel-flow/profiles.webp" loading="lazy"/><figcaption>Developing channel flow</figcaption></figure></a>
+<a class="gal-link" href="#tutorials/lid-driven-cavity"><figure><img alt="Centreline velocity profiles compared with Ghia et al." data-asset="assets/cases/lid-driven-cavity/profiles.webp" loading="lazy"/><figcaption>Cavity profiles vs Ghia et al.</figcaption></figure></a>
+<a class="gal-link" href="#tutorials/dam-break"><figure><img alt="Dam-break free surface compared with OpenFOAM" data-asset="assets/cases/dam-break/interface.webp" loading="lazy"/><figcaption>Dam-break free surface vs OpenFOAM</figcaption></figure></a>
+<a class="gal-link" href="#tutorials/lid-driven-cavity"><figure><img alt="Velocity and streamlines in a lid-driven cavity at Re 100" data-asset="assets/cases/lid-driven-cavity/field_re100.webp" loading="lazy"/><figcaption>Lid-driven cavity · Re 100</figcaption></figure></a>
 </div></section>
 <section aria-labelledby="spec-h" class="band"><div class="wrap spec-wrap">
 <div><span class="eyebrow">At a glance</span><h2 id="spec-h">Inside the solver.</h2><a class="link-arrow" href="#features">All features <span>→</span></a></div>

@@ -61,7 +61,7 @@ function renderDash(me) {
     $("k-plan").innerHTML = '<span class="pill demo">Demo</span>';
     $("k-status").textContent = "No paid subscription";
     $("k-days").textContent = "—"; $("k-next").textContent = "—";
-    $("k-note").textContent = "You have the free demo. Get Torvex Lab Pro for the full version — it attaches to this account automatically.";
+    $("k-note").textContent = "You have the free demo. Get Torvex Lab Pro for the full version: it attaches to this account automatically.";
     $("machines").innerHTML = '<li class="empty">No activated computers.</li>';
     $("seat-count").textContent = "";
     return;
@@ -69,7 +69,7 @@ function renderDash(me) {
   const cancelled = L.cancelled;
   $("k-plan").textContent = PLAN_NAME[L.plan] || L.plan;
   $("k-status").innerHTML = cancelled
-    ? '<span class="pill warn">Cancelled — ends soon</span>'
+    ? '<span class="pill warn">Cancelled · ends soon</span>'
     : '<span class="pill ok">Active</span>';
   const days = L.days_left;
   $("k-days").textContent = (days === null || days === undefined) ? "Unlimited" : (days + " day" + (days === 1 ? "" : "s"));
