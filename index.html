@@ -794,6 +794,8 @@ body:not(.has-progress) .progress { display: none; }
 
 .hero .btn[data-for] { display: none; }
 html:not(.u-free):not(.u-pro) .hero .btn[data-for="guest"], html.u-free .hero .btn[data-for="free"], html.u-pro .hero .btn[data-for="pro"] { display: inline-flex; }
+[hidden] { display: none !important; }
+html.u-pro #acct-upgrade, html.u-pro .plan .btn[data-price], html:not(.u-pro) .plan .btn[data-for="pro"] { display: none !important; }
 html.u-pro .plan .btn[data-for="guest"], html.u-free .plan .btn[data-for="guest"], html:not(.u-free):not(.u-pro) .plan .btn[data-for="user"] { display: none; }
 
 .sc { max-width: 1080px; margin: 0 auto; }
@@ -949,6 +951,7 @@ html.u-pro .plan .btn[data-for="guest"], html.u-free .plan .btn[data-for="guest"
 <li>Online or offline activation</li>
 </ul>
 <a class="btn btn-primary" data-price="pri_01m93pf9w4v67bc4xwqdm3tm1r" href="#home:pricing">Get Torvex Lab Pro</a>
+<a class="btn btn-outline" data-for="pro" href="account.html">You have Pro · My account</a>
 </div>
 </div>
 <p class="plans-note">Prices in USD. Taxes calculated at checkout. 7-day refund guarantee. Questions? <a href="mailto:goumritakieddine@gmail.com">Email us</a>.</p>
