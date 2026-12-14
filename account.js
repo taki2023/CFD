@@ -104,7 +104,7 @@ const SYSTEMS = {
              icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>' },
   macos:   { name: "macOS", detail: "Apple silicon and Intel",
              icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20l-2-4H4z"/></svg>' },
-  linux:   { name: "Linux", detail: "64-bit AppImage, most distributions",
+  linux:   { name: "Linux", detail: "64-bit AppImage · Ubuntu 22.04+, Mint 21+, Debian 12+, Fedora 36+",
              icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>' },
 };
 let CURRENT_EMAIL = "";
@@ -192,13 +192,14 @@ async function removeMachine(id, btn) {
 
 $("login-btn").onclick = async () => {
   msg($("login-msg"), "Signing in…");
+  const slow = setTimeout(() => msg($("login-msg"), "Signing in… the server is starting up, this takes a few more seconds."), 4000);
   try {
     await api("/portal/login", { method: "POST", body: { email: $("login-email").value.trim(), password: $("login-pw").value } });
     await refresh();
   } catch (e) {
     if (e.code === "not_verified") return goVerify($("login-email").value.trim(), e.message);
     msg($("login-msg"), e.message, "err");
-  }
+  } finally { clearTimeout(slow); }
 };
 $("login-pw").addEventListener("keydown", e => { if (e.key === "Enter") $("login-btn").click(); });
 
@@ -310,6 +311,15 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("menu-po
       await refresh();
       return;
     } catch (e) {  }
+  }
+  let known = false;
+  try { known = !!(getToken() || localStorage.getItem("tvx_user")); } catch (x) {}
+  if (!known) {
+    show(location.hash === "#signup" ? "view-signup" : "view-login");
+    api("/portal/me").then((me) => {
+      if (!$("view-login").hidden || !$("view-signup").hidden) { renderDash(me); loadDownloads(); show(me.has_password ? "view-dash" : "view-setpw"); }
+    }).catch(() => {});
+    return;
   }
   try { await refresh(); }
   catch (e) {
