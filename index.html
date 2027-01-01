@@ -244,7 +244,7 @@ section { padding: clamp(64px, 8vw, 120px) 0; }
 .nav-toggle[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
 @media (max-width: 860px) {
   .nav-toggle { display: block; }
-  .nav { position: fixed; inset: var(--head-h) 0 auto 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; background: var(--paper); border-bottom: 1px solid var(--line); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .25s, transform .3s var(--ease), visibility 0s .3s; }
+  .nav { position: fixed; inset: var(--head-h) 0 auto 0; max-height: calc(100dvh - var(--head-h)); overflow-y: auto; overscroll-behavior: contain; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; background: var(--paper); border-bottom: 1px solid var(--line); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .25s, transform .3s var(--ease), visibility 0s .3s; }
   .nav.open { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .3s var(--ease); }
   .nav a { padding: 14px 4px; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 1rem; }
   .nav a[aria-current="page"]::after { display: none; }
@@ -949,7 +949,7 @@ section { padding: clamp(56px, 6vw, 96px) 0; }
 <ul>
 <li>Everything in Demo</li>
 <li>3D geometry and meshing</li>
-<li>Turbulence: RANS (k-ε, k-ω, SST, Spalart–Allmaras) and LES</li>
+<li>Turbulence: RANS (k-ε, k-ω, SST, Spalart–Allmaras) and LES (Smagorinsky, WALE)</li>
 <li>Density-based solver for compressible flow</li>
 <li>Multiphase: VOF, mixture and Eulerian</li>
 <li>Turbomachinery: MRF, sliding mesh and overset mesh</li>
@@ -988,7 +988,7 @@ section { padding: clamp(56px, 6vw, 96px) 0; }
 <li>3D models and the Wind Turbine generator</li>
 <li>Axisymmetric models</li>
 <li>Transient flow</li>
-<li>Turbulence: RANS (k-ε, RNG, k-ω, SST, Spalart–Allmaras) and LES</li>
+<li>Turbulence: RANS (k-ε, RNG, k-ω, SST, Spalart–Allmaras) and LES (Smagorinsky, WALE)</li>
 <li>Multiphase: VOF, mixture and Eulerian</li>
 <li>Rotating machinery: MRF, sliding mesh and overset mesh</li>
 </ul>
@@ -1058,7 +1058,7 @@ section { padding: clamp(56px, 6vw, 96px) 0; }
 <li><strong>Linux:</strong> make the <code>.AppImage</code> executable (<code>chmod +x</code>) and run it. Works on Ubuntu 22.04 or later, Linux Mint 21+, Debian 12+, Fedora 36+, Pop!_OS 22.04+, Arch and other 64-bit distributions from 2022 on (glibc 2.35 or newer). If it does not open, run it once with <code>--appimage-extract-and-run</code>.</li>
 <li><strong>macOS:</strong> coming soon.</li>
 </ul>
-<p class="muted">64-bit, about 1.2 GB of disk space.</p>
+<p class="muted">64-bit, up to 500 MB of disk space.</p>
 <p>Want to try it first? The <a href="account.html#signup">free demo</a> covers steady 2D laminar flow with heat transfer.</p>
 </section><section><h2 id="workflow">Workflow</h2>
 <p>A case is set up in six steps, shown in the header. A green ✓ means a step is complete; an orange ! means it needs attention (hover for the reason).</p>
@@ -1224,9 +1224,10 @@ var ASSETS = {"assets/img/app-geometry.jpg":"data:image/jpeg;base64,/9j/4AAQSkZJ
   fill(document);
 
   var tog = document.querySelector(".nav-toggle"), nav = document.querySelector(".nav");
+  var openedAt = 0;
   function closeNav() { if (nav) { nav.classList.remove("open"); tog.setAttribute("aria-expanded", "false"); } }
   if (tog && nav) {
-    tog.addEventListener("click", function () { var o = nav.classList.toggle("open"); tog.setAttribute("aria-expanded", o ? "true" : "false"); });
+    tog.addEventListener("click", function () { var o = nav.classList.toggle("open"); openedAt = window.scrollY; tog.setAttribute("aria-expanded", o ? "true" : "false"); });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) closeNav(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeNav(); });
   }
@@ -1234,6 +1235,7 @@ var ASSETS = {"assets/img/app-geometry.jpg":"data:image/jpeg;base64,/9j/4AAQSkZJ
   var head = document.querySelector(".site-head"), bar = document.querySelector(".progress"), ticking = false;
   function onScroll() {
     var y = window.scrollY;
+    if (nav.classList.contains("open") && Math.abs(y - openedAt) > 12) closeNav();
     head.classList.toggle("scrolled", y > (document.body.classList.contains("dark-top") ? window.innerHeight * 0.55 : 8));
     var h = doc.scrollHeight - window.innerHeight;
     bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, y / h) : 0) + ")";
